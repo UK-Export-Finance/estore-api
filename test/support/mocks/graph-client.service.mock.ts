@@ -27,12 +27,7 @@ export class MockGraphRequest {
   constructor() {
     this.expand = jest.fn().mockReturnValue(this);
 
-    // Track filter values so get() can respond based on which filter was called
-    let currentFilter: string | null = null;
-    this.filter = jest.fn((arg: string) => {
-      currentFilter = arg;
-      return this;
-    });
+    this.filter = jest.fn().mockReturnValue(this);
 
     this.top = jest.fn().mockReturnValue(this);
 
@@ -44,10 +39,18 @@ export class MockGraphRequest {
     let unfilteredIndex = 0;
 
     this.get = jest.fn(() => {
-      if (currentFilter && responsesByFilter.has(currentFilter)) {
+      // Read the filter from the mock's call history to get the actual filter value that was called.
+      // This works even when jest-when stubs replace the callback, since the stub still passes through jest.fn tracking.
+      let actualFilter: string | null = null;
+
+      if ((this.filter as jest.Mock).mock?.lastCall?.[0]) {
+        actualFilter = (this.filter as jest.Mock).mock.lastCall[0];
+      }
+
+      if (actualFilter && responsesByFilter.has(actualFilter)) {
         // Filter-specific responses: consume in order
-        const filterResponses = responsesByFilter.get(currentFilter)!;
-        let index = (this.get as any).__filterIndices?.get(currentFilter) ?? 0;
+        const filterResponses = responsesByFilter.get(actualFilter)!;
+        let index = (this.get as any).__filterIndices?.get(actualFilter) ?? 0;
 
         if (index < filterResponses.length) {
           const { response, isError } = filterResponses[index];
@@ -60,7 +63,7 @@ export class MockGraphRequest {
               (this.get as any).__filterIndices = new Map();
             }
 
-            (this.get as any).__filterIndices.set(currentFilter, index);
+            (this.get as any).__filterIndices.set(actualFilter, index);
           }
 
           return isError ? Promise.reject(response) : Promise.resolve(response);
