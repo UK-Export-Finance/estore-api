@@ -276,7 +276,7 @@ export class MockGraphClientService {
   }
 
   mockSuccessfulGetFileUploadSessionCall(url: string, headers: unknown, uploadSessionToReturn: LargeFileUploadSession): MockGraphClientService {
-    when(this.getFileUploadSession).calledWith(url, headers).mockResolvedValue(uploadSessionToReturn);
+    when(this.getFileUploadSession).calledWith(url, headers).mockResolvedValueOnce(uploadSessionToReturn);
     return this;
   }
 

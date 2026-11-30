@@ -13,7 +13,7 @@ describe('SiteService', () => {
   const maskedId = valueGenerator.stringOfNumericCharacters();
 
   let siteService: SiteService;
-  let mdmServiceCreateNumbers: jest.Mock<any>;
+  let mdmServiceCreateNumbers: jest.Mock;
 
   beforeEach(() => {
     const sharepointService = new SharepointService(null, null);

@@ -9,7 +9,7 @@ import { HttpClient } from './http.client';
 describe('HttpClient', () => {
   const valueGenerator = new RandomValueGenerator();
 
-  let httpServicePost: jest.Mock<any>;
+  let httpServicePost: jest.Mock;
   let client: HttpClient;
 
   beforeEach(() => {

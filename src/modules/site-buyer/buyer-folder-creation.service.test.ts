@@ -55,10 +55,10 @@ describe('BuyerFolderCreationService', () => {
     SPHostUrl: scSiteFullUrl,
   };
 
-  let getCaseSite: jest.Mock<any>;
-  let getBuyerFolder: jest.Mock<any>;
-  let getExporterSite: jest.Mock<any>;
-  let custodianCreateAndProvision: jest.Mock<any>;
+  let getCaseSite: jest.Mock;
+  let getBuyerFolder: jest.Mock;
+  let getExporterSite: jest.Mock;
+  let custodianCreateAndProvision: jest.Mock;
   let service: BuyerFolderCreationService;
 
   beforeEach(() => {
