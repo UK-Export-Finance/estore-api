@@ -198,7 +198,9 @@ describe('BuyerFolderCreationService', () => {
       {
         description: 'throws a SiteExporterInvalidException if the found exporter list item does not have a SiteURL field',
         caseSiteListItemsMatchingSiteId: [siteIdListItem],
-        exporterSiteListItemsMatchingSiteId: [{ fields: { TermGuid: termGuid, URL: termUrl, notSiteURL: { Url: siteUrl } } }] as any,
+        exporterSiteListItemsMatchingSiteId: [
+          { fields: { TermGuid: termGuid, URL: termUrl, notSiteURL: { Url: siteUrl } } as unknown as (typeof exporterNameListItem)['fields'] },
+        ],
         expectedErrorClass: SiteExporterInvalidException,
         expectedErrorMessage: `Missing site URL for the list item found for exporter site ${siteId}.`,
       },
